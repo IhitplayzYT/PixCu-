@@ -1,14 +1,10 @@
 CXX  := g++
 NVCC := nvcc
-
 TARGET := PixCu++
-
 SRC_DIR   := src
 INC_DIR   := include
 BUILD_DIR := build
-
 CPPFLAGS := -I$(INC_DIR)
-
 CXXFLAGS := \
 	-O0 \
 	-g \
@@ -17,25 +13,19 @@ CXXFLAGS := \
 	-Wextra \
 	-Wpedantic \
 	-MMD -MP
-
 NVCCFLAGS := \
 	-O0 \
 	-g \
 	-std=c++23 \
 	-arch=sm_120 \
 	-I$(INC_DIR)
-
 LDFLAGS :=
 LDLIBS :=
-
 CPP_SRC := $(wildcard $(SRC_DIR)/*.cpp)
 CU_SRC  := $(wildcard $(SRC_DIR)/*.cu)
-
 CPP_OBJ := $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(CPP_SRC))
 CU_OBJ  := $(patsubst $(SRC_DIR)/%.cu,$(BUILD_DIR)/%.o,$(CU_SRC))
-
 OBJ := $(CPP_OBJ) $(CU_OBJ)
-
 DEP := $(CPP_OBJ:.o=.d)
 
 .PHONY: all clean run

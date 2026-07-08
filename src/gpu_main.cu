@@ -1,3 +1,3 @@
 #include "../include/PixCu++.hpp"
 
-__device__ void gpu_main(CLI &clargs) {}
+__device__ void gpu_main(CLI &clargs,Image& img) {}

@@ -32,6 +32,6 @@ typedef char byte;
 
 /* Function Signatures */
 int main(int, char **);
-void cpu_main(CLI &);
-void gpu_main(CLI &);
+void cpu_main(CLI &,Image &);
+void gpu_main(CLI &,Image &);
 /* Function Signatures */
