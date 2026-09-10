@@ -20,7 +20,7 @@
   " Process image.png using the CPU.\n\n    pixcu++ --accelerate image.png\n " \
   "           Process image.png using GPU acceleration.\n\n    pixcu++ -a "    \
   "~/Pictures/photo.webp\n            Process photo.webp on the GPU.\n"
-std::pmr::unordered_set<std::string> SUPPORTED_EXT{".bmp", ".png", ".jpg",
+std::unordered_set<std::string> SUPPORTED_EXT{".bmp", ".png", ".jpg",
                                                    ".jpeg", ".webp"};
 
 void HELP() {
@@ -38,11 +38,11 @@ void CLI::parse_args(std::vector<std::string> plist) {
 
   for (ssize_t i = 0; i < plist.size(); i++) {
     auto pos = plist[i].rfind('.');
-    if (plist[i].compare("-h") || plist[i].compare("--help")) {
+    if (plist[i] == "-h" || plist[i] == "--help") {
       HELP();
-    } else if (plist[i].compare("-d") || plist[i].compare("--debug")) {
+    } else if (plist[i] == "-d" || plist[i] == "--debug") {
       this->dbg = true;
-    } else if (plist[i].compare("-a") || plist[i].compare("--accel")) {
+    } else if (plist[i] == "-a" || plist[i] == "--accel") {
       this->accelerate = true;
     } else if (pos != std::string::npos && SUPPORTED_EXT.find(plist[i].substr(
                                                pos)) != SUPPORTED_EXT.end()) {
@@ -55,6 +55,7 @@ void CLI::parse_args(std::vector<std::string> plist) {
   this->print();
   if (this->fpath.empty()) {
     std::cerr << "Please provide file to process and work on!" << std::endl;
+    exit(1);
   }
 }
 

@@ -42,6 +42,5 @@ int main(int argc, char *argv[]) {
     cpu_main(clargs,img);
   }
 
-  stbi_image_free(pixel);
   return 0;
 }

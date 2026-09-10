@@ -49,4 +49,4 @@ clean:
 	rm -rf $(BUILD_DIR) $(TARGET)
 
 run: all
-	./$(TARGET)./$(TARGET)
+	./$(TARGET)
